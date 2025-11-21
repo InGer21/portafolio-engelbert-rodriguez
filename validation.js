@@ -1,14 +1,54 @@
-// Manejo del formulario de contacto
+
+document.addEventListener('DOMContentLoaded', function() {
+    const emailInput = document.getElementById('email');
+    const emailFeedback = document.getElementById('email-feedback');
+    
+    // Validación en tiempo real mientras el usuario escribe
+    if (emailInput && emailFeedback) {
+        emailInput.addEventListener('input', function() {
+            const value = emailInput.value;
+            
+            // Si el campo está vacío, no mostrar feedback
+            if (value.length === 0) {
+                emailFeedback.textContent = '';
+                emailFeedback.className = 'feedback-message';
+                return;
+            }
+            
+            // Validar usando la función de utils.js
+            const result = validateField(value, 'email');
+            
+            // Mostrar feedback visual
+            if (result.isValid) {
+                emailFeedback.textContent = result.message;
+                emailFeedback.className = 'feedback-message success';
+            } else {
+                emailFeedback.textContent = result.message;
+                emailFeedback.className = 'feedback-message error';
+            }
+        });
+    }
+});
+
+
 document.getElementById('contactForm').addEventListener('submit', function(event) {
     event.preventDefault(); 
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
-    const feedback = document.createElement('div');
+    
+    // Eliminar feedback anterior si existe
+    let feedback = document.getElementById('feedback');
+    if (feedback) {
+        feedback.remove();
+    }
+    
+    // Crear contenedor de feedback
+    feedback = document.createElement('div');
     feedback.id = 'feedback';
     feedback.className = 'feedback-container'; 
-    document.body.appendChild(feedback);
+    this.appendChild(feedback);
 
-    // Validaciones
+    // Validaciones usando funciones de utils.js
     let valid = true;
     feedback.innerHTML = ""; 
 
@@ -28,21 +68,17 @@ document.getElementById('contactForm').addEventListener('submit', function(event
 
     if (valid) {
         feedback.innerHTML = "<p class='success'>¡Formulario enviado con éxito!</p>";
-        this.reset(); 
+        this.reset();
+        
+        // Limpiar feedback interactivo
+        const emailFeedback = document.getElementById('email-feedback');
+        if (emailFeedback) {
+            emailFeedback.textContent = '';
+            emailFeedback.className = 'feedback-message';
+        }
     }
 });
 
-// Funciones de validación
-function validateInput(input) {
-    return input.trim() !== ""; 
-}
-
-function validateEmail(email) {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-}
-
-// Funcionalidad para mostrar/ocultar imágenes
 const toggleProfileButton = document.getElementById('toggleProfileButton');
 const profileImage = document.getElementById('profileImage');
 
