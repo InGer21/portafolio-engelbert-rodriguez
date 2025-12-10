@@ -1,178 +1,244 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
-    margin: 0;
-    padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  margin: 0;
+  padding: 20px;
 }
 
 header {
-    text-align: center;
-    margin-bottom: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  /* Animación declarativa CSS al cargar la página - MÁS NOTORIA */
+  animation: slideInBounce 1.5s ease-out forwards;
+}
+
+/* Animación declarativa: header se desliza desde arriba con rebote */
+@keyframes slideInBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-150px) scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(20px) scale(1.02);
+  }
+  80% {
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 nav ul {
-    list-style: none;
-    padding: 0;
-    text-align: center;
+  list-style: none;
+  padding: 0;
+  text-align: center;
 }
 
 nav ul li {
-    display: inline;
-    margin-right: 15px;
+  display: inline;
+  margin-right: 15px;
 }
 
 nav ul li a {
-    text-decoration: none;
-    color: #000;
+  text-decoration: none;
+  color: #000;
 }
 
 nav ul li a:hover {
-    color: #28a745; 
+  color: #28a745;
 }
 
 nav ul li a.active {
-    font-weight: bold;
-    color: #28a745; 
+  font-weight: bold;
+  color: #28a745;
 }
 
 main {
-    max-width: 800px;
-    margin: auto;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 section {
-    margin-bottom: 30px; 
+  margin-bottom: 30px;
 }
 
 h2 {
-    border-bottom: 2px solid #28a745; 
-    padding-bottom: 10px; 
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 10px;
 }
 
 .project-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px; 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .project-card {
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 10px;
-    flex: 1 1 calc(100% - 20px); 
-    background-color: #f9f9f9; 
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+  flex: 1 1 calc(100% - 20px);
+  background-color: #f9f9f9;
 }
 
 .project-image {
-    width: 100%; 
-    height: auto; 
-    border-radius: 4px; 
-    margin-bottom: 10px; 
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 10px;
 }
 
 .profile-image {
-    width: 150px; 
-    height: auto; 
-    border-radius: 75px; 
-    margin-bottom: 15px; 
+  width: 150px;
+  height: auto;
+  border-radius: 75px;
+  margin-bottom: 15px;
 }
 
 label {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 input[type="text"],
 input[type="email"],
 textarea {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 button {
-    padding: 10px 15px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    display: block;
-    width: 100%;
+  padding: 10px 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: block;
+  width: 100%;
 }
 
 button:hover {
-    background-color: #218838; 
+  background-color: #218838;
 }
 
 .feedback-container {
-    margin: 20px 0;
-    text-align: center;
+  margin: 20px 0;
+  text-align: center;
 }
 
 .feedback-container .success {
-    color: green;
+  color: green;
 }
 
 .feedback-container .error {
-    color: red;
+  color: red;
 }
 
 footer {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 0.8em;  
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.8em;
 }
 
 .feedback-message {
-    font-size: 0.9em;
-    margin-top: 5px;
-    margin-bottom: 10px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    min-height: 20px;
-    display: block;
+  font-size: 0.9em;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  min-height: 20px;
+  display: block;
 }
 
 .feedback-message.success {
-    color: #155724;
-    background-color: #d4edda;
-    border: 1px solid #c3e6cb;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
 }
 
 .feedback-message.error {
-    color: #721c24;
-    background-color: #f8d7da;
-    border: 1px solid #f5c6cb;
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
 }
 
 /* Animación sutil para el feedback */
 .feedback-message:not(:empty) {
-    animation: fadeIn 0.3s ease-in;
+  animation: fadeIn 0.3s ease-in;
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Asegurar que el feedback no afecte el layout */
 .feedback-message:empty {
-    padding: 0;
-    margin: 0;
-    border: none;
-    min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-height: 0;
+}
+
+/* Estilos para la sección de Multimedia */
+#multimedia {
+  text-align: center;
+}
+
+#multimedia audio {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 15px auto;
+}
+
+.media-controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.media-controls button {
+  width: auto;
+  padding: 12px 25px;
+  font-size: 1em;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.media-controls button:hover {
+  transform: scale(1.05);
+}
+
+/* Clase para efecto de scroll - cambio de color gradual */
+.scroll-color-transition {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estado activo cuando el elemento está visible en scroll - MÁS NOTORIO */
+h2.scroll-active {
+  color: #ff6b35;
+  transform: scale(1.1) translateX(10px);
+  text-shadow: 0 0 20px rgba(255, 107, 53, 0.6), 0 0 40px rgba(255, 107, 53, 0.3);
+  background: linear-gradient(90deg, rgba(255, 107, 53, 0.1), transparent);
+  padding-left: 15px;
+  border-radius: 5px;
 }
