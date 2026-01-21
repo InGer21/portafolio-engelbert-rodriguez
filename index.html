@@ -90,9 +90,16 @@
         <p>&copy; 2025</p>
     </footer>
 
-    <!-- Scripts: utils.js primero, luego validation.js -->
+    <!-- Scripts: Arquitectura Modular -->
+    <!-- 1. Utilidades de validación -->
     <script src="utils.js"></script>
-    <script src="validation.js"></script>
+    <!-- 2. Módulos de funcionalidad -->
+    <script src="modules/UIController.js"></script>
+    <script src="modules/FormHandler.js"></script>
+    <script src="modules/MediaController.js"></script>
+    <script src="modules/AnimationHandler.js"></script>
+    <!-- 3. Punto de entrada principal -->
+    <script src="app.js"></script>
 </body>
 
 </html>
